@@ -1,0 +1,72 @@
+<div class="categorias">
+  <h2>Categorias</h2>
+
+  <div class="categorias-container">
+    <form
+      class="app-card app-card--categorias form-column"
+      [formGroup]="form"
+      (ngSubmit)="editing ? atualizar() : adicionar()"
+    >
+      <div class="form-field">
+        <label>Nome</label>
+        <input formControlName="nome" />
+        <div class="field-error" *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+          Nome é obrigatório.
+        </div>
+      </div>
+
+      <div class="form-field">
+        <div class="form-field">
+          <label>Descrição (opcional)</label>
+          <textarea formControlName="descricao" rows="3"></textarea>
+        </div>
+        <div
+          class="field-error"
+          *ngIf="form.get('descricao')?.invalid && form.get('descricao')?.touched"
+        >
+          Descrição é obrigatória.
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          {{
+            loading
+              ? editing
+                ? 'Atualizando...'
+                : 'Adicionando...'
+              : editing
+              ? 'Atualizar'
+              : 'Adicionar'
+          }}
+        </button>
+        <button class="btn-outline" type="button" (click)="resetForm()" [disabled]="loading">
+          Cancelar
+        </button>
+      </div>
+
+      <div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+    </form>
+
+    <div class="list-column">
+      <div class="list">
+        <div *ngIf="dados.length === 0" class="empty">Nenhuma categoria cadastrada.</div>
+        <ul>
+          <li *ngFor="let c of dados">
+            <div class="categoria-item">
+              <div class="categoria-main">
+                <strong>{{ c.nome }}</strong>
+                <div class="categoria-desc">{{ c.descricao }}</div>
+              </div>
+              <div class="categoria-actions">
+                <button class="btn-edit" (click)="editar(c)">Editar</button>
+                <button class="btn-delete" (click)="deletar(c)">Deletar</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

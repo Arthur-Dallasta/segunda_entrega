@@ -1,0 +1,149 @@
+.categorias {
+  padding: 24px;
+}
+
+/* Layout rules moved to global styles.css */
+
+.app-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  /* max-width: 720px; */
+}
+
+.categorias h2 {
+  margin-bottom: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  font-weight: 600;
+  color: #333;
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fafafa;
+}
+
+.form-field select {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fafafa;
+  appearance: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.categoria-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  margin-bottom: 12px;
+}
+
+.categoria-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoria-desc {
+  color: #555;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.categoria-actions button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-edit {
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  color: #fff;
+  padding: 6px 10px;
+  margin-right: 6px;
+}
+
+.btn-delete {
+  background: #fdecea;
+  color: #9f1239;
+  padding: 6px 10px;
+}
+
+.alert-success {
+  margin-top: 12px;
+  padding: 10px;
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 6px;
+}
+
+.alert-error {
+  margin-top: 12px;
+  padding: 10px;
+  background: #fff1f2;
+  color: #9f1239;
+  border-radius: 6px;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.list .empty {
+  color: #6b7280;
+  padding: 12px 0;
+}
+
+.list {
+  margin-top: 0;
+}
+
+.app-card input,
+.app-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+}

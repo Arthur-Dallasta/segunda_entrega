@@ -1,0 +1,78 @@
+<div class="produtos">
+  <h2>Produtos</h2>
+
+  <div class="produtos-container">
+    <form
+      class="app-card app-card--produtos form-column"
+      [formGroup]="form"
+      (ngSubmit)="editing ? atualizar() : adicionarProduto()"
+    >
+      <div *ngIf="successMessage" class="field-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="field-error">{{ errorMessage }}</div>
+      <div *ngIf="loading">Carregando...</div>
+      <div class="form-field">
+        <label>Nome</label>
+        <input formControlName="nome" />
+        <div class="field-error" *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+          Nome é obrigatório.
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Descrição (opcional)</label>
+        <input formControlName="descricao" />
+      </div>
+
+      <div class="form-field">
+        <label>Preço</label>
+        <input type="number" formControlName="preco" />
+      </div>
+
+      <div class="form-field">
+        <label>Quantidade</label>
+        <input type="number" formControlName="quantidade" />
+      </div>
+
+      <div class="form-field">
+        <label>Categoria</label>
+        <select formControlName="categorias">
+          <option [value]="null">— selecione —</option>
+          <option *ngFor="let c of categorias" [value]="c.id">{{ c.nome }}</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          {{ editing ? 'Atualizar' : 'Adicionar' }}
+        </button>
+        <button class="btn-outline" type="button" (click)="resetForm()">Cancelar</button>
+      </div>
+    </form>
+
+    <div class="list-column">
+      <div class="list">
+        <ul>
+          <li *ngFor="let p of dados">
+            <div class="categoria-item">
+              <div class="categoria-main">
+                <strong>{{ p.nome }}</strong>
+                <div class="categoria-desc">{{ p.descricao }}</div>
+                <div class="categoria-meta">Qtd: {{ p.quantidade }} — R$ {{ p.preco }}</div>
+                <div *ngIf="p.categorias && p.categorias.length" class="categoria-meta">
+                  Categoria: {{ p.categorias[0].nome }}
+                </div>
+                <div *ngIf="!p.categorias || !p.categorias.length" class="categoria-meta">
+                  Categoria: —
+                </div>
+              </div>
+              <div class="categoria-actions">
+                <button class="btn-edit" (click)="editar(p)">Editar</button>
+                <button class="btn-delete" (click)="deletar(p)">Deletar</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<div class="dashboard container-fluid mt-4">
+  <div class="d-flex flex-column align-items-start">
+    <h1>Dashboard</h1>
+    <p>Bem-vindo ao SimpleStock!</p>
+  </div>
+
+  <div class="cards row mt-3">
+    <div class="col-12 col-sm-6 col-md-3 mb-3">
+      <div class="app-card p-3">
+        <div class="card-title">Produtos cadastrados</div>
+        <div class="card-value">{{ totalProdutos }}</div>
+        <div class="card-sub">Produtos com pouco estoque: {{ lowStock.length }}</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3 mb-3">
+      <div class="app-card p-3">
+        <div class="card-title">Categorias</div>
+        <div class="card-value">{{ totalCategorias }}</div>
+        <div class="card-sub">Categorias cadastradas</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3 mb-3">
+      <div class="app-card p-3">
+        <div class="card-title">Entradas</div>
+        <div class="card-value text-success">{{ totalEntrada }}</div>
+        <div class="card-sub">Movimentações de entrada</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3 mb-3">
+      <div class="app-card p-3">
+        <div class="card-title">Saídas</div>
+        <div class="card-value text-danger">{{ totalSaida }}</div>
+        <div class="card-sub">Movimentações de saída</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12 col-md-6 mb-3">
+      <div class="app-card app-card--movimentacoes p-3">
+        <div class="card-title">Últimas movimentações</div>
+        <ul class="list-unstyled mt-2">
+          <li
+            *ngFor="let m of recentMovimentacoes"
+            class="mov-item"
+            [ngClass]="{
+              'mov-item--entrada': m.tipo === 'ENTRADA',
+              'mov-item--saida': m.tipo === 'SAIDA'
+            }"
+          >
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>{{ m.tipo }}</strong> — Produto: {{ m.produto?.nome || m.produtoId || '—' }}
+                <div class="small text-muted">
+                  Qtd: {{ m.quantidade }} — {{ m.data ? (m.data | date : 'short') : '-' }}
+                </div>
+              </div>
+              <div *ngIf="m.observacao" class="text-muted small">{{ m.observacao }}</div>
+            </div>
+            <hr />
+          </li>
+          <li *ngIf="recentMovimentacoes.length === 0" class="text-muted">
+            Nenhuma movimentação encontrada.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 mb-3">
+      <div class="app-card p-3">
+        <div class="card-title">Produtos com baixo estoque</div>
+        <ul class="list-unstyled mt-2">
+          <li *ngFor="let p of lowStock">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                {{ p.nome }}
+                <div class="small text-muted">{{ p.descricao || '' }}</div>
+              </div>
+              <div class="badge bg-secondary">{{ p.quantidade ?? 0 }}</div>
+            </div>
+            <hr />
+          </li>
+          <li *ngIf="lowStock.length === 0" class="text-muted">
+            Nenhum produto com baixo estoque.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

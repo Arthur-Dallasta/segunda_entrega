@@ -1,0 +1,89 @@
+<div class="movimentacoes">
+  <h2>Movimentações</h2>
+
+  <div class="movimentacoes-container">
+    <form
+      class="app-card app-card--movimentacoes form-column"
+      [formGroup]="form"
+      (ngSubmit)="adicionar()"
+    >
+      <div *ngIf="successMessage" class="field-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="field-error">{{ errorMessage }}</div>
+      <div *ngIf="loading">Carregando...</div>
+
+      <div class="form-field">
+        <label>Produto</label>
+        <select formControlName="produtoId">
+          <option [value]="null">— selecione —</option>
+          <option *ngFor="let p of produtos" [value]="p.id">{{ p.nome }}</option>
+        </select>
+        <div
+          class="field-error"
+          *ngIf="form.get('produtoId')?.invalid && form.get('produtoId')?.touched"
+        >
+          Produto é obrigatório.
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Tipo</label>
+        <select formControlName="tipo">
+          <option value="ENTRADA">ENTRADA</option>
+          <option value="SAIDA">SAÍDA</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Quantidade</label>
+        <input type="number" formControlName="quantidade" />
+        <div
+          class="field-error"
+          *ngIf="form.get('quantidade')?.invalid && form.get('quantidade')?.touched"
+        >
+          Quantidade deve ser maior que zero.
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Observação (opcional)</label>
+        <textarea formControlName="observacao" rows="2"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" [disabled]="loading">Adicionar</button>
+        <button class="btn-outline" type="button" (click)="resetForm()">Cancelar</button>
+      </div>
+    </form>
+
+    <div class="list-column">
+      <div class="list">
+        <ul>
+          <li *ngFor="let m of dados">
+            <div
+              class="mov-item"
+              [ngClass]="{
+                'mov-item--entrada': m.tipo === 'ENTRADA',
+                'mov-item--saida': m.tipo === 'SAIDA'
+              }"
+            >
+              <div class="mov-main">
+                <strong>{{ m.tipo }}</strong>
+                <div class="mov-desc">
+                  Produto: {{ m.produto?.nome || m.produtoId || m.produto?.id || '—' }}
+                </div>
+                <div class="mov-meta">
+                  Qtd: {{ m.quantidade }} —
+                  {{ m.data ? (m.data | date : 'short') : (m.dataMovimentacao | date : 'short') }}
+                </div>
+                <div class="mov-obs" *ngIf="m.observacao">{{ m.observacao }}</div>
+              </div>
+              <div class="mov-actions">
+                <button class="btn-delete" (click)="deletar(m)">Deletar</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

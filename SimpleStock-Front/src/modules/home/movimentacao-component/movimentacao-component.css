@@ -1,0 +1,99 @@
+.movimentacoes {
+  padding: 24px;
+}
+
+
+.app-card {
+  max-width: 720px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  font-weight: 600;
+  color: #333;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mov-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  margin-bottom: 12px;
+  border-left: 4px solid #ccc;
+}
+
+.mov-item--entrada {
+  border-left-color: #198754;
+}
+
+.mov-item--saida {
+  border-left-color: #dc3545;
+}
+
+.mov-main {
+  display: flex;
+  flex-direction: column;
+}
+.mov-desc {
+  color: #555;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.mov-meta {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.mov-obs {
+  margin-top: 8px;
+  color: #374151;
+}
+
+.mov-actions button {
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.btn-delete {
+  background: #fdecea;
+  color: #b91c1c;
+  padding: 6px 10px;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.field-success {
+  color: #047857;
+  font-size: 13px;
+  margin-bottom: 8px;
+}

@@ -1,0 +1,40 @@
+<div class="registrar-card">
+  <h2>Registrar</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mb-3">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success mb-3">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+      <label>Nome</label>
+      <input formControlName="nome" />
+      <div *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">Nome é obrigatório</div>
+    </div>
+
+    <div>
+      <label>E-mail</label>
+      <input formControlName="email" />
+      <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched">E-mail inválido</div>
+    </div>
+
+    <div>
+      <label>Senha</label>
+      <input type="password" formControlName="senha" />
+      <div *ngIf="form.get('senha')?.invalid && form.get('senha')?.touched">
+        Senha (mín 6 caracteres)
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="isLoading || form.invalid">
+      {{ isLoading ? 'Registrando...' : 'Registrar' }}
+    </button>
+    <div style="margin-top: 10px; text-align: center">
+      <small>Voltar para a <a routerLink="/login">tela de login</a></small>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,31 @@
+<div class="container-fluid">
+  <mat-toolbar color="primary" class="d-flex justify-content-between">
+    <span>SimpleStock</span>
+    <div class="nav-buttons">
+      <button mat-button routerLink="dashboard">
+        <mat-icon>home</mat-icon>
+        Home
+      </button>
+      <button mat-button routerLink="movimentacoes">
+        <mat-icon>swap_horiz</mat-icon>
+        Movimentações
+      </button>
+      <button mat-button routerLink="produtos">
+        <mat-icon>inventory_2</mat-icon>
+        Produtos
+      </button>
+      <button mat-button routerLink="categorias">
+        <mat-icon>category</mat-icon>
+        Categorias
+      </button>
+      <button mat-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Sair
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

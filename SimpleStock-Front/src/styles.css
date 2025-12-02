@@ -1,0 +1,108 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.app-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+  padding: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.app-card--produtos {
+  border-left: 6px solid #0d6efd;
+}
+.app-card--categorias {
+  border-left: 6px solid #20c997;
+}
+.app-card--movimentacoes {
+  border-left: 6px solid #6f42c1;
+}
+
+
+.produtos-container,
+.categorias-container,
+.movimentacoes-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.form-column {
+  flex: 0 0 40%;
+  width: 40%;
+}
+
+.list-column {
+  flex: 0 0 60%;
+  width: 60%;
+}
+
+
+.produtos .categoria-item {
+  border-left: 4px solid #0d6efd;
+  padding-left: 12px;
+  margin-bottom: 10px;
+}
+.categorias .categoria-item {
+  border-left: 4px solid #20c997;
+  padding-left: 12px;
+  margin-bottom: 10px;
+}
+
+.movimentacoes .mov-item,
+.app-card--movimentacoes li.mov-item,
+.app-card--movimentacoes .mov-item {
+  border-left: 4px solid #6f42c1;
+  padding-left: 12px;
+  margin-bottom: 10px;
+}
+
+.movimentacoes .mov-item.mov-item--entrada,
+.movimentacoes li.mov-item.mov-item--entrada,
+.app-card--movimentacoes li.mov-item.mov-item--entrada,
+.app-card--movimentacoes .mov-item.mov-item--entrada {
+  border-left-color: #198754;
+}
+.movimentacoes .mov-item.mov-item--saida,
+.movimentacoes li.mov-item.mov-item--saida,
+.app-card--movimentacoes li.mov-item.mov-item--saida,
+.app-card--movimentacoes .mov-item.mov-item--saida {
+  border-left-color: #dc3545;
+}
